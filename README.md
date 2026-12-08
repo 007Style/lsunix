@@ -25,6 +25,7 @@ Unix-domain sockets are the private phone lines of your computer: Docker, databa
 - Filter by process, path or pid; peers are still resolved when you filter
 - Honest about gaps: connections to processes you cannot see are marked, not guessed
 - One native binary per platform, no dependencies
+- Identical-looking sockets are collapsed with a count (`×`) instead of repeating
 
 ---
 
@@ -103,8 +104,7 @@ lsunix [-l] [-c] [-n TEXT] [-p PID] [-s]
 lsunix -l -s
 ```
 ```
-  PID  PROCESS  STATE      PATH                               TALKING TO
-22128  Box      listening  /Users/daneyand/.Box_EngineServer  -
+  PID  PROCESS  STATE      PATH                               TALKING TO  ×\n22128  Box      listening  /Users/daneyand/.Box_EngineServer  -           2
 ```
 
 **Which of my Microsoft apps are connected to each other?**

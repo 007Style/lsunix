@@ -77,3 +77,11 @@ func TestDedupeKey(t *testing.T) {
 		t.Fatalf("fixture should hold the same socket twice: %+v", all)
 	}
 }
+
+func TestCollapse(t *testing.T) {
+	rows := [][]string{{"1", "a", "x"}, {"1", "a", "x"}, {"2", "b", "y"}}
+	got := collapse(rows)
+	if len(got) != 2 || got[0][3] != "2" || got[1][3] != "" {
+		t.Fatalf("%v", got)
+	}
+}

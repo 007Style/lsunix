@@ -299,8 +299,35 @@ func main() {
 		}
 		rows = append(rows, []string{s.PID, trunc(s.Proc, 24), st, trunc(path, 70), peer})
 	}
-	table([]string{"PID", "PROCESS", "STATE", "PATH", "TALKING TO"}, rows, map[int]bool{0: true})
+	rows = collapse(rows)
+	table([]string{"PID", "PROCESS", "STATE", "PATH", "TALKING TO", "×"}, rows, map[int]bool{0: true, 5: true})
 	if unresolved > 0 {
 		fmt.Fprintf(os.Stderr, "\n%d connection(s) go to a process you cannot see; run with sudo to resolve more.\n", unresolved)
 	}
+}
+
+// collapse merges rows that look identical (same process, state, path and peer —
+// typically several sockets bound to one path) and appends a count column.
+func collapse(rows [][]string) [][]string {
+	idx := map[string]int{}
+	var out [][]string
+	var counts []int
+	for _, r := range rows {
+		k := strings.Join(r, "\x00")
+		if i, ok := idx[k]; ok {
+			counts[i]++
+			continue
+		}
+		idx[k] = len(out)
+		out = append(out, r)
+		counts = append(counts, 1)
+	}
+	for i := range out {
+		c := ""
+		if counts[i] > 1 {
+			c = fmt.Sprintf("%d", counts[i])
+		}
+		out[i] = append(out[i], c)
+	}
+	return out
 }
